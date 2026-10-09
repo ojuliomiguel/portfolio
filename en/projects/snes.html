@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Júlio Miguel - SNES Hello World</title>
+  <meta name="description" content="My first Hello World running on a real Super Nintendo: a ROM written in 65816 assembly.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../../styles/main.css">
+  <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/icon.png" type="image/png">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.juliomiguel.dev/projects/snes.html">
+  <link rel="alternate" hreflang="en" href="https://www.juliomiguel.dev/en/projects/snes.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.juliomiguel.dev/en/projects/snes.html">
+  <script>
+    (function () {
+      if (localStorage.getItem('theme') === 'light') {
+        document.documentElement.classList.add('light-mode');
+      }
+    })();
+  </script>
+</head>
+
+<body>
+  <a id="btn--lang" href="../../projects/snes.html" hreflang="pt-BR" lang="pt-BR" aria-label="PT, ler em português" title="Ler em português">PT</a>
+  <div id="container--main">
+
+    <a class="back-link" href="../index.html">&#x2190; back</a>
+
+    <h1>From 65816 assembly to the Super Nintendo: a ROM built from scratch, running on real hardware</h1>
+
+    <ul>
+      <li><a href="https://www.youtube.com/shorts/uEZEAz7POkY" target="_blank">Demo (video)</a></li>
+      <li><a href="https://github.com/ojuliomiguel/snes_pangolin" target="_blank">Source code</a></li>
+    </ul>
+
+    <img id="project--img" src="../../assets/snes_pangolin.jpeg" alt="My first Hello World running on a real Super Nintendo, showing the text JULIO MIGUEL and a cup sprite on screen">
+
+    <p>
+      My first "Hello World" running on a real Super Nintendo. I put together a small ROM in 65816 assembly, built it
+      locally, copied it onto an EverDrive, and got to see the result on the console.
+    </p>
+
+    <p>
+      It's a simple project: text on screen, a cup sprite, animated steam, and a fade-in. But for me the value is in
+      doing the whole thing end to end: writing the code, building the ROM, getting the header, vectors, LoROM layout,
+      PPU initialization, tiles, and palettes right, and finally seeing it all work outside the emulator.
+    </p>
+
+    <p>
+      There's no operating system, no <code>main</code>, no graphics API. The console powers on, reads the reset
+      vector, and starts executing bytes. A small milestone, but the kind that makes you want to keep exploring.
+    </p>
+
+    <h3>Features</h3>
+
+    <ul>
+      <li>Pure 65816 assembly, no engine or graphics library</li>
+      <li>Full ROM build: header, vectors, and LoROM layout</li>
+      <li>PPU initialization, tiles, palettes, and sprites</li>
+      <li>Text, cup sprite, animated steam, and fade-in</li>
+      <li>Tested on real hardware via EverDrive</li>
+    </ul>
+
+  </div>
+
+  <script src="../../scripts/site.js"></script>
+</body>
+
+</html>

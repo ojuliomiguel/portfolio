@@ -4,12 +4,15 @@
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>Júlio Miguel </title>
-  <meta name="description" content="">
+  <title>Júlio Miguel - WhatsApp Bot</title>
+  <meta name="description" content="ChatBot para WhatsApp em Node.js e TypeScript que valida a localização a partir do CEP, com state pattern nos menus e strategy pattern no envio de conteúdo.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="../styles/main.css">
   <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
   <link rel="icon" href="../assets/icon.png" type="image/png">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.juliomiguel.dev/projects/chatbot.html">
+  <link rel="alternate" hreflang="en" href="https://www.juliomiguel.dev/en/projects/chatbot.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.juliomiguel.dev/en/projects/chatbot.html">
   <script>
     (function () {
       if (localStorage.getItem('theme') === 'light') {
@@ -20,6 +23,7 @@
 </head>
 
 <body>
+  <a id="btn--lang" href="../en/projects/chatbot.html" hreflang="en" lang="en" aria-label="EN, read in English" title="Read in English">EN</a>
   <div id="container--main">
 
     <a class="back-link" href="../index.html">&#x2190; voltar</a>
@@ -41,8 +45,8 @@
 
     <ul>
       <li>Integração com api de CEP</li>
-      <li>Usuários inserem um CEP e validam a localização com informações respeito</li>
-      <li>Menus de navegação (internamente utiliza-se o state pattern</li>
+      <li>Usuários inserem um CEP e validam a localização com informações a respeito</li>
+      <li>Menus de navegação (internamente utiliza-se o state pattern)</li>
       <li>Strategy pattern para envio dinâmico de conteúdo</li>
       <li>Envio do QR Code para logar no bot por email</li>
     </ul>

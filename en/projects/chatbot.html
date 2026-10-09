@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Júlio Miguel - WhatsApp Bot</title>
+  <meta name="description" content="WhatsApp chatbot built with Node.js and TypeScript that validates a location from a Brazilian ZIP code (CEP), using the State pattern for menus and the Strategy pattern for content delivery.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../../styles/main.css">
+  <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/icon.png" type="image/png">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.juliomiguel.dev/projects/chatbot.html">
+  <link rel="alternate" hreflang="en" href="https://www.juliomiguel.dev/en/projects/chatbot.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.juliomiguel.dev/en/projects/chatbot.html">
+  <script>
+    (function () {
+      if (localStorage.getItem('theme') === 'light') {
+        document.documentElement.classList.add('light-mode');
+      }
+    })();
+  </script>
+</head>
+
+<body>
+  <a id="btn--lang" href="../../projects/chatbot.html" hreflang="pt-BR" lang="pt-BR" aria-label="PT, ler em português" title="Ler em português">PT</a>
+  <div id="container--main">
+
+    <a class="back-link" href="../index.html">&#x2190; back</a>
+    
+    <h1>A WhatsApp chatbot that lets users validate a location by typing a Brazilian ZIP code (CEP)</h1>
+
+    <ul>
+      <li><a href="https://www.youtube.com/watch?v=FWpWV0jm9ew&ab_channel=J%C3%BAlioMiguel" target="_blank">Demo</a></li>
+      <li><a href="https://github.com/ojuliomiguel/WAMI-BOT" target="_blank">Source code</a></li>
+    </ul>
+
+    <img id="project--img" src="https://i.ibb.co/7STtvmQ/WAMI.png" alt="">
+   
+    <p>
+      This small project is a chatbot MVP you can use as a starting point for your own projects. The structure is flexible, so you can build your own menus and their interactions on top of it. I use the State pattern to manage chat states (menus) and the Strategy pattern to send content.
+    </p>
+    
+    <h3>Features</h3>
+
+    <ul>
+      <li>CEP API integration</li>
+      <li>Users enter a CEP and get the address details to confirm the location</li>
+      <li>Navigation menus (State pattern under the hood)</li>
+      <li>Strategy pattern for dynamic content delivery</li>
+      <li>Sends the bot's login QR code by email</li>
+    </ul>
+
+  </div>
+
+  <script src="../../scripts/site.js"></script>
+</body>
+
+</html>

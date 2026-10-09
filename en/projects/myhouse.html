@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Júlio Miguel - My House (Hexagonal Architecture)</title>
+  <meta name="description" content="Scoring API that prioritizes families for an affordable housing program, built with Java 17 and Spring Boot using Hexagonal Architecture (Ports & Adapters) and pluggable scoring rules via Strategy.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../../styles/main.css">
+  <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/icon.png" type="image/png">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.juliomiguel.dev/projects/myhouse.html">
+  <link rel="alternate" hreflang="en" href="https://www.juliomiguel.dev/en/projects/myhouse.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.juliomiguel.dev/en/projects/myhouse.html">
+  <script>
+    (function () {
+      if (localStorage.getItem('theme') === 'light') {
+        document.documentElement.classList.add('light-mode');
+      }
+    })();
+  </script>
+</head>
+
+<body>
+  <a id="btn--lang" href="../../projects/myhouse.html" hreflang="pt-BR" lang="pt-BR" aria-label="PT, ler em português" title="Ler em português">PT</a>
+  <div id="container--main">
+
+    <a class="back-link" href="../index.html">&#x2190; back</a>
+
+    <h1>My House - A scoring API for prioritizing families in an affordable housing program, built with Hexagonal Architecture (Ports &amp; Adapters)</h1>
+
+    <ul>
+      <li><a href="https://github.com/ojuliomiguel/my-house" target="_blank">Source code</a></li>
+    </ul>
+
+    <p>
+      <em>"What goes inside the hexagon? I don't care."</em> - Cockburn
+    </p>
+
+    <img id="project--img" src="https://raw.githubusercontent.com/ojuliomiguel/my-house/refs/heads/main/ports_and_adapters_flow.jpeg" alt="Ports and Adapters architecture flow diagram">
+
+    <p>
+      <strong>My House</strong> is a scoring API for prioritizing families in an affordable housing program: it takes
+      a batch of families (total income and dependents), scores each one against business rules, and returns the
+      eligible families sorted by score. The point isn't the CRUD itself. It's using a small domain with real rules to
+      put <strong>Hexagonal Architecture (Ports &amp; Adapters)</strong> into practice end to end, keeping the
+      business core 100% independent of Spring.
+    </p>
+
+    <p>
+      The key idea of Hexagonal Architecture is the <strong>dependency rule</strong>: everything points inward. The
+      domain doesn't know Spring, HTTP, or a database exist; the edges are what know about the domain. The outside
+      world talks to it through <strong>ports</strong> (interfaces defined by the domain), which infrastructure
+      <strong>adapters</strong> implement. A <code>POST /families</code> comes in through an HTTP adapter, passes
+      through a use case, and reaches the core; on the way out, persistence goes through a port, never a direct
+      dependency. In practice, swapping in-memory for Postgres, or REST for messaging, only touches the edges, and the
+      core stays intact.
+    </p>
+
+    <h3>Design &amp; Architecture Decisions</h3>
+
+    <ul>
+      <li>
+        <strong>Framework-free domain:</strong> the entities (<code>Family</code>, <code>Dependent</code>) and the
+        scoring rules are plain Java, with no Spring annotations and no infrastructure dependencies. The framework
+        stays at the edge.
+      </li>
+      <li>
+        <strong>Ports &amp; Adapters:</strong> the ports are gateway interfaces (<code>RegisterFamiliesGateway</code>,
+        <code>ListFamiliesGateway</code>) defined in the domain; persistence plugs in through adapters (in-memory for
+        now) that can be swapped for a real database without touching the core.
+      </li>
+      <li>
+        <strong>Strategy for eligibility rules:</strong> scoring is abstracted behind the <code>Scoring</code>
+        interface, implemented by <code>MyPopularHouseScoring</code>. Changing the program's criteria means plugging
+        in another strategy, without touching use cases or entities.
+      </li>
+      <li>
+        <strong>Explicit use cases:</strong> each operation is a use case with its own Input/Output under a shared
+        contract (<code>UseCaseContract&lt;I, O&gt;</code>): <code>RegisterFamilies</code> and
+        <code>ListEligibleFamilies</code>.
+      </li>
+      <li>
+        <strong>Manual IoC:</strong> dependencies are wired in dedicated providers, making it clear what assembles
+        what and reinforcing that the domain doesn't know about the container.
+      </li>
+      <li>
+        <strong>Builder for queries:</strong> pagination and sorting go through a <code>Filter</code> built with a
+        Builder (<code>sortBy</code>, <code>pageNumber</code>, <code>pageSize</code>).
+      </li>
+      <li>
+        <strong>Factory methods on the entity:</strong> <code>Family.create()</code> (new family, score calculated on
+        construction) and <code>Family.restore()</code> (rehydration), preventing invalid states.
+      </li>
+    </ul>
+
+    <p>
+      The rules themselves (income brackets, per-dependent bonus) are just <em>what goes inside the hexagon</em>,
+      deliberately simple and swappable via <code>Strategy</code>. What matters here is that they live in the domain,
+      with zero coupling to Spring, HTTP, or persistence.
+    </p>
+
+    <h3>REST API</h3>
+
+    <ul>
+      <li><code>POST /families</code>: registers a batch of families with income and dependents.</li>
+      <li><code>GET /families/eligibles</code>: lists eligible families sorted by score (paginated).</li>
+    </ul>
+
+    <h3>Quality &amp; Testing</h3>
+
+    <ul>
+      <li>Unit tests on the core (the <code>Family</code> entity and the scoring strategy), without booting Spring.</li>
+      <li>Domain testable in isolation, a direct result of keeping business rules separate from infrastructure.</li>
+    </ul>
+
+    <h3>Stack</h3>
+
+    <ul>
+      <li>Java 17</li>
+      <li>Spring Boot (only at the edge: HTTP controllers and bootstrap)</li>
+      <li>Maven</li>
+      <li>Docker</li>
+    </ul>
+
+  </div>
+
+  <script src="../../scripts/site.js"></script>
+</body>
+
+</html>

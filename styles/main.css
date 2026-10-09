@@ -542,9 +542,10 @@ footer {
   color: var(--mainLinkColor);
 }
 
-/* ---------- Theme toggle ---------- */
+/* ---------- Theme toggle & language switch ---------- */
 
-#btn--theme-toggle {
+#btn--theme-toggle,
+#btn--lang {
   position: fixed;
   top: 1rem;
   right: 1rem;
@@ -562,9 +563,22 @@ footer {
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 
-#btn--theme-toggle:hover {
+#btn--theme-toggle:hover,
+#btn--lang:hover {
   border-color: var(--mainLinkColor);
   color: var(--mainLinkColor);
+  text-decoration: none;
+}
+
+/* theme toggle is injected first (site.js), so it sits left to keep tab order = visual order */
+#btn--theme-toggle {
+  right: calc(1rem + 48px);
+}
+
+#btn--lang {
+  font-family: var(--fontMono);
+  font-size: 0.75rem;
+  font-weight: 500;
 }
 
 #btn--theme-toggle svg {

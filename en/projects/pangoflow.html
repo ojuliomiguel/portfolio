@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Júlio Miguel - PangoFlow (ClojureScript)</title>
+  <meta name="description" content="ClojureScript browser extension that turns progress into visible blocks, with an isolated domain, per-module tests, and local-first storage.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../../styles/main.css">
+  <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/icon.png" type="image/png">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.juliomiguel.dev/projects/pangoflow.html">
+  <link rel="alternate" hreflang="en" href="https://www.juliomiguel.dev/en/projects/pangoflow.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.juliomiguel.dev/en/projects/pangoflow.html">
+  <script>
+    (function () {
+      if (localStorage.getItem('theme') === 'light') {
+        document.documentElement.classList.add('light-mode');
+      }
+    })();
+  </script>
+</head>
+
+<body>
+  <a id="btn--lang" href="../../projects/pangoflow.html" hreflang="pt-BR" lang="pt-BR" aria-label="PT, ler em português" title="Ler em português">PT</a>
+  <div id="container--main">
+
+    <a class="back-link" href="../index.html">&#x2190; back</a>
+
+    <h1>PangoFlow: a browser extension that turns progress into visible blocks</h1>
+
+    <p class="mono" style="color: var(--accentWarmColor); font-size: 0.85rem;">in active development</p>
+
+    <ul>
+      <li><a href="https://github.com/ojuliomiguel/PangoFlow" target="_blank">Source code</a></li>
+    </ul>
+
+    <img id="project--img" src="../../assets/pangoflow.svg" alt="PangoFlow mockup: extension popup for quick capture and a dashboard with a contribution heatmap">
+
+    <p>
+      <strong>PangoFlow</strong> is a browser extension (Manifest V3) written in <strong>ClojureScript</strong> for
+      tracking self-improvement habits. The idea is to get away from fragile "streak" logic: every bit of effort
+      becomes a <em>Block</em>, and the blocks add up to a contribution heatmap that makes progress visible over time.
+      The popup is for quick capture in the moment; the dashboard is for reviewing and configuring.
+    </p>
+
+    <h3>Why this project is interesting</h3>
+
+    <p>
+      More than an extension, PangoFlow is a deliberate exercise in <strong>domain design</strong>. Before writing any
+      code, I defined a ubiquitous language and an MVP PRD, then structured the architecture to keep business rules
+      isolated from the UI and the browser, testable in plain ClojureScript.
+    </p>
+
+    <h3>Design &amp; Decisions</h3>
+
+    <ul>
+      <li>
+        <strong>Documented ubiquitous language:</strong> a domain glossary pins down the product's terms (Activity,
+        Entry, Block, Flow, Focus Session, Target) and lists the terms to avoid, so code, UI, and docs all speak the
+        same language.
+      </li>
+      <li>
+        <strong>Domain separate from the UI:</strong> the <code>activity</code>, <code>entry</code>,
+        <code>block-rule</code>, and <code>category</code> modules don't know React, the popup, or the browser exist.
+        The UI just consumes them.
+      </li>
+      <li>
+        <strong>Block Rule as a deep module:</strong> a small API (<code>entry-&gt;blocks</code>) hides how effort
+        turns into blocks across the three measurement modes (completion, count, duration), using fractional blocks
+        internally and whole blocks in the UI.
+      </li>
+      <li>
+        <strong>Local-first:</strong> local history is the source of truth (no account, no cloud), with validated
+        export/import and versioning ready for migrations.
+      </li>
+      <li>
+        <strong>Activity templates:</strong> presets (reading, meditation, exercise, coding, writing) come with a
+        suggested measurement mode, block rule, accent color, and category.
+      </li>
+      <li>
+        <strong>Platform-aware:</strong> the build works around Manifest V3's CSP restriction (no
+        <code>unsafe-eval</code>) by using shadow-cljs release bundles instead of dev bundles.
+      </li>
+    </ul>
+
+    <h3>Testing Discipline</h3>
+
+    <p>
+      Every domain module has a matching test file. Tests check behavior through stable interfaces (given activities,
+      entries, and rules, the system returns the expected blocks, daily totals, and heatmap cells), without relying on
+      private helpers or UI implementation details.
+    </p>
+
+    <h3>Stack</h3>
+
+    <ul>
+      <li>ClojureScript</li>
+      <li>shadow-cljs</li>
+      <li>Browser extension (Manifest V3, Chromium)</li>
+      <li>Extension local storage (local-first)</li>
+    </ul>
+
+  </div>
+
+  <script src="../../scripts/site.js"></script>
+</body>
+
+</html>
