@@ -18,4 +18,24 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll',
     () => toTop.classList.toggle('visible', window.scrollY > 300),
     { passive: true });
+
+  // Suggest the other language when the browser's doesn't match the page (no redirect, so search indexing is unaffected).
+  // Any explicit choice (switch, hint link, close) silences it for good.
+  const langSwitch = document.getElementById('btn--lang');
+  const silence = () => localStorage.setItem('langHint', 'off');
+  langSwitch.addEventListener('click', silence);
+  const wantsPt = navigator.languages.some(l => l.toLowerCase().startsWith('pt'));
+  if (en === wantsPt && localStorage.getItem('langHint') !== 'off') {
+    const [question, action, close] = en
+      ? ['Prefere português?', 'Ler esta página em português →', 'Fechar']
+      : ['Prefer English?', 'Read this page in English →', 'Dismiss'];
+    document.body.insertAdjacentHTML('beforeend',
+      `<div id="lang-hint" lang="${en ? 'pt-BR' : 'en'}">
+        <span>${question} <a href="${langSwitch.getAttribute('href')}">${action}</a></span>
+        <button aria-label="${close}" title="${close}">×</button>
+      </div>`);
+    const hint = document.getElementById('lang-hint');
+    hint.querySelector('a').addEventListener('click', silence);
+    hint.querySelector('button').addEventListener('click', () => { silence(); hint.remove(); });
+  }
 });
