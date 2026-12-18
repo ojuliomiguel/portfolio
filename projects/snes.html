@@ -14,28 +14,29 @@
   <link rel="alternate" hreflang="en" href="https://www.juliomiguel.dev/en/projects/snes.html">
   <link rel="alternate" hreflang="x-default" href="https://www.juliomiguel.dev/en/projects/snes.html">
   <script>
-    (function () {
-      if (localStorage.getItem('theme') === 'light') {
-        document.documentElement.classList.add('light-mode');
-      }
-    })();
+    {
+      const t = localStorage.getItem('theme');
+      if (t === 'light' || (!t && matchMedia('(prefers-color-scheme: light)').matches)) document.documentElement.classList.add('light-mode');
+    }
   </script>
 </head>
 
 <body>
   <a id="btn--lang" href="../en/projects/snes.html" hreflang="en" lang="en" aria-label="EN, read in English" title="Read in English">EN</a>
-  <div id="container--main">
+  <div id="container--main" class="page--project">
 
     <a class="back-link" href="../index.html">&#x2190; voltar</a>
 
+    <p class="eyebrow">Projeto</p>
+
     <h1>Do assembly 65816 ao Super Nintendo: uma ROM feita do zero rodando em hardware real</h1>
 
-    <ul>
+    <ul class="project-links">
       <li><a href="https://www.youtube.com/shorts/uEZEAz7POkY" target="_blank">Demonstração (vídeo)</a></li>
       <li><a href="https://github.com/ojuliomiguel/snes_pangolin" target="_blank">Código Fonte</a></li>
     </ul>
 
-    <img id="project--img" src="../assets/snes_pangolin.jpeg" alt="Meu primeiro Hello World rodando num Super Nintendo real, com o texto JULIO MIGUEL e uma xícara em sprite na tela">
+    <img id="project--img" style="--focus: 50% 8%" src="../assets/snes_pangolin.jpeg" alt="Meu primeiro Hello World rodando num Super Nintendo real, com o texto JULIO MIGUEL e uma xícara em sprite na tela">
 
     <p>
       Meu primeiro "Hello World" rodando em um Super Nintendo real. Montei uma ROM pequena em

@@ -14,23 +14,24 @@
   <link rel="alternate" hreflang="en" href="https://www.juliomiguel.dev/en/projects/myhouse.html">
   <link rel="alternate" hreflang="x-default" href="https://www.juliomiguel.dev/en/projects/myhouse.html">
   <script>
-    (function () {
-      if (localStorage.getItem('theme') === 'light') {
-        document.documentElement.classList.add('light-mode');
-      }
-    })();
+    {
+      const t = localStorage.getItem('theme');
+      if (t === 'light' || (!t && matchMedia('(prefers-color-scheme: light)').matches)) document.documentElement.classList.add('light-mode');
+    }
   </script>
 </head>
 
 <body>
   <a id="btn--lang" href="../en/projects/myhouse.html" hreflang="en" lang="en" aria-label="EN, read in English" title="Read in English">EN</a>
-  <div id="container--main">
+  <div id="container--main" class="page--project">
 
     <a class="back-link" href="../index.html">&#x2190; voltar</a>
 
+    <p class="eyebrow">Projeto</p>
+
     <h1>My House - Scoring API para priorização de famílias em habitação social com Arquitetura Hexagonal (Ports &amp; Adapters)</h1>
 
-    <ul>
+    <ul class="project-links">
       <li><a href="https://github.com/ojuliomiguel/my-house" target="_blank">Código Fonte</a></li>
     </ul>
 

@@ -14,29 +14,30 @@
   <link rel="alternate" hreflang="en" href="https://www.juliomiguel.dev/en/projects/pangoflow.html">
   <link rel="alternate" hreflang="x-default" href="https://www.juliomiguel.dev/en/projects/pangoflow.html">
   <script>
-    (function () {
-      if (localStorage.getItem('theme') === 'light') {
-        document.documentElement.classList.add('light-mode');
-      }
-    })();
+    {
+      const t = localStorage.getItem('theme');
+      if (t === 'light' || (!t && matchMedia('(prefers-color-scheme: light)').matches)) document.documentElement.classList.add('light-mode');
+    }
   </script>
 </head>
 
 <body>
   <a id="btn--lang" href="../../projects/pangoflow.html" hreflang="pt-BR" lang="pt-BR" aria-label="PT, ler em português" title="Ler em português">PT</a>
-  <div id="container--main">
+  <div id="container--main" class="page--project">
 
     <a class="back-link" href="../index.html">&#x2190; back</a>
+
+    <p class="eyebrow">Project</p>
 
     <h1>PangoFlow: a browser extension that turns progress into visible blocks</h1>
 
     <p class="mono" style="color: var(--accentWarmColor); font-size: 0.85rem;">in active development</p>
 
-    <ul>
+    <ul class="project-links">
       <li><a href="https://github.com/ojuliomiguel/PangoFlow" target="_blank">Source code</a></li>
     </ul>
 
-    <img id="project--img" src="../../assets/pangoflow.svg" alt="PangoFlow mockup: extension popup for quick capture and a dashboard with a contribution heatmap">
+    <img id="project--img" style="--focus: 50% 0%" src="../../assets/pangoflow.svg" alt="PangoFlow mockup: extension popup for quick capture and a dashboard with a contribution heatmap">
 
     <p>
       <strong>PangoFlow</strong> is a browser extension (Manifest V3) written in <strong>ClojureScript</strong> for
