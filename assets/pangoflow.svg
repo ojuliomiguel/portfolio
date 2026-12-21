@@ -8,7 +8,7 @@
     <text x="0" y="0" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#f2fbff">Extension Popup</text>
     <text x="0" y="26" font-family="Arial, sans-serif" font-size="14" fill="#849aa4">Small, fast, action-oriented</text>
 
-    <rect x="0" y="54" width="340" height="500" rx="22" fill="#111b21" stroke="#22323a"/>
+    <rect x="0" y="54" width="340" height="528" rx="22" fill="#111b21" stroke="#22323a"/>
     <g transform="translate(22 82)">
       <text x="0" y="0" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#f2fbff">Blocks</text>
       <text x="0" y="28" font-family="Arial, sans-serif" font-size="14" fill="#9fb3bc">Today: 6 blocks built</text>
@@ -52,7 +52,7 @@
     <text x="0" y="0" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#f2fbff">Extension Dashboard Page</text>
     <text x="0" y="26" font-family="Arial, sans-serif" font-size="14" fill="#849aa4">Full-screen page opened from the extension</text>
 
-    <rect x="0" y="54" width="670" height="500" rx="22" fill="#111b21" stroke="#22323a"/>
+    <rect x="0" y="54" width="670" height="528" rx="22" fill="#111b21" stroke="#22323a"/>
 
     <g transform="translate(28 84)">
       <text x="0" y="0" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#f2fbff">Self-Improvement Blocks</text>

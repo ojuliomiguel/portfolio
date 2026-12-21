@@ -608,18 +608,33 @@ html.light-mode #btn--theme-toggle .icon-moon {
   margin: 0 0 2rem;
 }
 
-/* cover capped at 480px, cropped around --focus (set per page) */
+/* cover capped at 525px (landscape images fit whole), taller ones cropped around --focus (set per page) */
 #project--img {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 480px;
+  max-height: 525px;
   object-fit: cover;
   object-position: var(--focus, 50% 50%);
   border: var(--border);
   border-radius: var(--radius);
   background: var(--surfaceColor);
   margin: 0 0 2rem;
+}
+
+/* optional detail card in the cover's corner; the shadow counts in the margin, so both gaps look equal */
+.cover {
+  position: relative;
+}
+
+.cover--inset {
+  position: absolute;
+  right: calc(1.25rem + 4px);
+  bottom: calc(1.25rem + 4px);
+  width: 40%;
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
 .page--project h3 {
@@ -690,6 +705,11 @@ html.light-mode #btn--theme-toggle .icon-moon {
 
   .page--project h1 {
     font-size: 2rem;
+  }
+
+  /* the cover is not cropped here, so it already shows everything */
+  .cover--inset {
+    display: none;
   }
 }
 
