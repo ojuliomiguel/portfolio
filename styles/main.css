@@ -31,6 +31,11 @@
   --radius: 12px;
   --border: 2px solid var(--mainTextColor);
   --shadow: 4px 4px 0 var(--mainTextColor);
+  --hairline: 1px solid color-mix(in srgb, var(--mainTextColor) 25%, transparent);
+
+  /* rows: [mono label | content] */
+  --labelWidth: 11rem;
+  --labelGap: 1rem;
 }
 
 html.light-mode {
@@ -96,8 +101,6 @@ h2 {
   font-weight: 500;
   letter-spacing: -0.025em;
   line-height: 1.1;
-  padding-bottom: 0.6rem;
-  border-bottom: var(--border);
   margin: 0 0 1.5rem;
 }
 
@@ -124,7 +127,7 @@ code {
 #role,
 .eyebrow,
 .xp-period,
-#stack--list dt,
+.rows dt,
 footer,
 .project-tags .tag {
   font-family: var(--fontMono);
@@ -175,8 +178,11 @@ footer,
   padding: 4rem 1.25rem 0;
 }
 
+/* every section opens with the same full-width rule; rows inside use the hairline */
 .section--page {
-  margin-top: 5rem;
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: var(--border);
 }
 
 /* ---------- Hero ---------- */
@@ -238,53 +244,44 @@ footer,
   flex-shrink: 0;
 }
 
-/* ---------- Qualifications ---------- */
+/* ---------- Rows: experience, tech stack, qualifications ---------- */
 
-#qualifications--list li + li {
-  margin-top: 0.5rem;
-}
-
-/* ---------- Tech stack ---------- */
-
-#stack--list {
+.rows {
   margin: 0;
-  border-bottom: var(--border);
 }
 
-#stack--list > div {
+.rows > div,
+.xp summary {
   display: grid;
-  grid-template-columns: 10rem 1fr;
+  grid-template-columns: var(--labelWidth) minmax(0, 1fr);
   align-items: baseline;
-  gap: 1rem;
-  padding: 0.7rem 0;
-  border-top: var(--border);
+  gap: var(--labelGap);
+  padding: 0.9rem 0;
 }
 
-#stack--list dt {
+.rows > div + div,
+.xp + .xp {
+  border-top: var(--hairline);
+}
+
+.rows > div:first-child,
+.xp:first-child summary {
+  padding-top: 0;
+}
+
+.rows dt {
   color: var(--secondaryTextColor);
 }
 
-#stack--list dd {
+.rows dd {
   margin: 0;
 }
 
-/* ---------- Experience log ---------- */
-
-/* the rail; each summary::before is a square node centred on it */
-.xp-log {
-  border-left: var(--border);
-  margin-left: 0.45rem;
-  padding-left: 1.6rem;
-}
-
-.xp {
-  position: relative;
-}
+/* ---------- Experience accordion ---------- */
 
 .xp summary {
   list-style: none;
   cursor: pointer;
-  padding: 0.7rem 0;
 }
 
 .xp summary::-webkit-details-marker {
@@ -308,29 +305,13 @@ footer,
   }
 }
 
-.xp summary::before {
-  content: '';
-  position: absolute;
-  left: calc(-1.6rem - 8px);
-  top: calc(0.7rem + 2px);
-  box-sizing: border-box; /* `*` skips pseudo-elements: keep the node 14px with its border */
-  width: 14px;
-  height: 14px;
-  border: var(--border);
-  border-radius: 4px;
-  background: var(--mainBgColor);
-  transition: background 0.15s ease;
-}
-
-.xp[open] summary::before,
-.xp summary:hover::before {
-  background: var(--mainLinkColor);
-}
-
 .xp-period {
   display: block;
   color: var(--secondaryTextColor);
-  margin-bottom: 0.25rem;
+}
+
+.xp-duration {
+  display: block;
 }
 
 .xp-role {
@@ -345,17 +326,31 @@ footer,
   gap: 1rem;
 }
 
+/* open/close button: cyan when open or hovered */
 .xp-role::after {
   content: '+';
-  font-family: var(--fontMono);
-  font-weight: 400;
-  color: var(--secondaryTextColor);
   flex-shrink: 0;
+  box-sizing: border-box; /* `*` skips pseudo-elements */
+  width: 24px;
+  height: 24px;
+  border: var(--border);
+  border-radius: 6px;
+  font-family: var(--fontMono);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 19px;
+  text-align: center;
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
 .xp[open] .xp-role::after {
   content: '−';
-  color: var(--mainTextColor);
+}
+
+.xp[open] .xp-role::after,
+.xp summary:hover .xp-role::after {
+  background: var(--mainLinkColor);
+  color: var(--mainTextColor-light);
 }
 
 .xp-company {
@@ -367,9 +362,11 @@ footer,
   margin-top: 0.2rem;
 }
 
+/* aligned with the content column, text capped at 40rem */
 .xp-body {
   color: var(--secondaryTextColor);
-  padding: 0 0 0.8rem;
+  max-width: calc(var(--labelWidth) + var(--labelGap) + 40rem);
+  padding: 0 0 0.8rem calc(var(--labelWidth) + var(--labelGap));
 }
 
 .xp-body p {
@@ -396,12 +393,13 @@ footer,
 
 #projects--grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); /* 2 columns at most */
   gap: 1.25rem;
 }
 
 .card--project {
-  display: block;
+  display: flex;
+  flex-direction: column;
   padding: 1.2rem;
   border: var(--border);
   border-radius: var(--radius);
@@ -438,6 +436,7 @@ footer,
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
+  margin-top: auto; /* tags line up across a row of cards */
 }
 
 .project-tags .tag {
@@ -633,38 +632,17 @@ html.light-mode #btn--theme-toggle .icon-moon {
 
 /* ---------- Responsive ---------- */
 
-/* editorial: sticky title on the left, content on the right, projects full width */
 @media (min-width: 900px) {
+  :root {
+    --labelGap: 3rem;
+  }
+
   #container--main {
-    max-width: calc(15rem + 3rem + 720px + 2.5rem);
+    max-width: calc(1008px + 2.5rem);
   }
 
   #user-name {
     font-size: 3.6rem;
-  }
-
-  .section--page {
-    display: grid;
-    grid-template-columns: 15rem minmax(0, 720px);
-    column-gap: 3rem;
-    align-items: start;
-  }
-
-  .section--page h2 {
-    position: sticky;
-    top: 2rem;
-  }
-
-  #projects--grid {
-    grid-column: 1 / -1;
-  }
-}
-
-/* single column: the h2 rule sits right above the list, so the first row drops its own */
-@media (max-width: 899.98px) {
-  #stack--list > div:first-child {
-    border-top: 0;
-    padding-top: 0;
   }
 }
 
@@ -692,9 +670,22 @@ html.light-mode #btn--theme-toggle .icon-moon {
     padding: 0.3rem 0.5rem;
   }
 
-  #stack--list > div {
-    grid-template-columns: 1fr;
+  .rows > div,
+  .xp summary {
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.15rem;
+  }
+
+  .xp-duration {
+    display: inline;
+  }
+
+  .xp-duration::before {
+    content: '· ';
+  }
+
+  .xp-body {
+    padding-left: 0;
   }
 
   .page--project h1 {
