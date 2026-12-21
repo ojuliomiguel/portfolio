@@ -237,6 +237,12 @@ footer,
   flex-shrink: 0;
 }
 
+/* ---------- Qualifications ---------- */
+
+#qualifications--list li + li {
+  margin-top: 0.5rem;
+}
+
 /* ---------- Tech stack ---------- */
 
 #stack--list {
@@ -454,14 +460,16 @@ footer {
   gap: 0.5rem;
 }
 
-/* ---------- Fixed controls: theme, language, back to top ---------- */
+/* ---------- Floating controls: theme, language, back to top ---------- */
+
+/* theme and language scroll away with the page: fixed, they would cover the content on narrow screens */
 
 #btn--theme-toggle,
 #btn--lang,
 #btn--to-top {
-  position: fixed;
+  position: absolute;
   top: 1rem;
-  right: 1rem;
+  right: 1.25rem;
   z-index: 100;
   width: 40px;
   height: 40px;
@@ -489,16 +497,14 @@ footer {
 
 /* theme toggle is injected first (site.js), so it sits left to keep tab order = visual order */
 #btn--theme-toggle {
-  right: calc(1rem + 48px);
+  right: calc(1.25rem + 48px);
 }
 
 #btn--to-top {
+  position: fixed;
   top: auto;
-  bottom: 1.2rem;
-  right: 1.2rem;
+  bottom: 1.25rem;
   z-index: 99;
-  width: 42px;
-  height: 42px;
   font-size: 1.1rem;
   opacity: 0;
   pointer-events: none;
@@ -529,10 +535,10 @@ html.light-mode #btn--theme-toggle .icon-moon {
 /* bottom-left, capped so it never reaches #btn--to-top (bottom-right) */
 #lang-hint {
   position: fixed;
-  left: 1rem;
-  bottom: 1.2rem;
+  left: 1.25rem;
+  bottom: 1.25rem;
   z-index: 99;
-  max-width: calc(100% - 2.2rem - 42px - 0.75rem);
+  max-width: calc(100% - 2.5rem - 40px - 0.75rem);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -650,6 +656,14 @@ html.light-mode #btn--theme-toggle .icon-moon {
 
   #projects--grid {
     grid-column: 1 / -1;
+  }
+}
+
+/* single column: the h2 rule sits right above the list, so the first row drops its own */
+@media (max-width: 899.98px) {
+  #stack--list > div:first-child {
+    border-top: 0;
+    padding-top: 0;
   }
 }
 
