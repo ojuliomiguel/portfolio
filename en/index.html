@@ -63,55 +63,43 @@
         github
       </a>
       <a href="https://eldarscode.substack.com/" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2"/><path d="M10 6h8v4h-8zM18 14h-8M15 18h-5"/></svg>
         newsletter
       </a>
       <a href="https://drive.google.com/file/d/1kvdUJJlVpFOnD_aYkVkgNoC9f4QKungT/view?usp=sharing" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 11v7M9 15l3 3 3-3"/></svg>
         resume
       </a>
     </nav>
 
     <section class="section--page">
-      <h2>skills &amp; qualifications</h2>
-      <ul id="qualifications--list">
-        <li>B.S. in Computer Science, Federal University of Alagoas (UFAL)</li>
-        <li>7 years of professional experience in software development</li>
-        <li>Tech Lead | Software Engineer</li>
-        <li>Legacy system integration and modernization</li>
-      </ul>
-    </section>
-
-    <section class="section--page">
-      <h2>tech stack</h2>
-      <dl id="stack--list">
-        <div>
-          <dt>architecture</dt>
-          <dd>Clean Architecture, Domain-Driven Design, Microservices, Event-Driven Architecture</dd>
-        </div>
-        <div>
-          <dt>languages &amp; frameworks</dt>
-          <dd>Node.js, JavaScript, TypeScript, React, Python, Java, Delphi, C#</dd>
-        </div>
-        <div>
-          <dt>databases</dt>
-          <dd>Postgres, MySQL, MongoDB, Oracle, DynamoDB</dd>
-        </div>
-        <div>
-          <dt>messaging</dt>
-          <dd>Kafka, RabbitMQ, SQS</dd>
-        </div>
-        <div>
-          <dt>infra &amp; devops</dt>
-          <dd>Docker, AWS, Kubernetes</dd>
-        </div>
-      </dl>
-    </section>
-
-    <section class="section--page">
       <h2>experience</h2>
 
       <div class="xp-log">
+
+        <details class="xp">
+          <summary>
+            <span class="xp-period">Sep 2024 — Present</span>
+            <span class="xp-role">
+              <span>Tech Lead / Full-Stack Developer
+                <span class="xp-company">Digix</span>
+              </span>
+            </span>
+          </summary>
+          <div class="xp-body">
+            <p>
+              Tech Lead for CheffEscolar's finance module, ensuring accurate and effective financial reporting on
+              school meal procurement for thousands of public schools in states such as Paraná, Mato Grosso do Sul,
+              and Piauí.
+            </p>
+            <ul>
+              <li>Modernize the monolithic architecture into a modular monolith (Feature-First)</li>
+              <li>Migrate modules from Java 8 to Java 21 and Spring Boot 3</li>
+              <li>Build event-driven architecture with Kafka</li>
+              <li>Help build CheffEscolar's Backend for Frontend (BFF)</li>
+            </ul>
+          </div>
+        </details>
 
         <details class="xp">
           <summary>
@@ -135,30 +123,6 @@
               goal was to plug into the customer base and, based on business criteria, send automated messages
               suggesting relevant products. The app was written in Node.js and TypeScript using a few design patterns,
               most notably State to manage menus and navigation for concurrent users.</li>
-            </ul>
-          </div>
-        </details>
-
-        <details class="xp">
-          <summary>
-            <span class="xp-period">Sep 2024 — Present</span>
-            <span class="xp-role">
-              <span>Tech Lead / Full-Stack Developer
-                <span class="xp-company">Digix</span>
-              </span>
-            </span>
-          </summary>
-          <div class="xp-body">
-            <p>
-              Tech Lead for CheffEscolar's finance module, ensuring accurate and effective financial reporting on
-              school meal procurement for thousands of public schools in states such as Paraná, Mato Grosso do Sul,
-              and Piauí.
-            </p>
-            <ul>
-              <li>Modernize the monolithic architecture into a modular monolith (Feature-First)</li>
-              <li>Migrate modules from Java 8 to Java 21 and Spring Boot 3</li>
-              <li>Build event-driven architecture with Kafka</li>
-              <li>Help build CheffEscolar's Backend for Frontend (BFF)</li>
             </ul>
           </div>
         </details>
@@ -276,16 +240,6 @@
 
       <div id="projects--grid">
 
-        <a class="card--project" href="./projects/snes.html">
-          <h3>SNES from Scratch</h3>
-          <p>65816 assembly ROM running on a real Super Nintendo via EverDrive</p>
-          <div class="project-tags">
-            <span class="tag">65816 Assembly</span>
-            <span class="tag">SNES</span>
-            <span class="tag">LoROM</span>
-          </div>
-        </a>
-
         <a class="card--project" href="./projects/myhouse.html">
           <h3>My House (Ports &amp; Adapters)</h3>
           <p>Scoring API that prioritizes families for an affordable housing program, built with Hexagonal Architecture</p>
@@ -306,6 +260,16 @@
           </div>
         </a>
 
+        <a class="card--project" href="./projects/snes.html">
+          <h3>SNES from Scratch</h3>
+          <p>65816 assembly ROM running on a real Super Nintendo via EverDrive</p>
+          <div class="project-tags">
+            <span class="tag">65816 Assembly</span>
+            <span class="tag">SNES</span>
+            <span class="tag">LoROM</span>
+          </div>
+        </a>
+
         <a class="card--project" href="./projects/chatbot.html">
           <h3>WhatsApp Bot</h3>
           <p>WhatsApp bot that validates Brazilian ZIP codes (CEP) for quick lookups</p>
@@ -317,6 +281,42 @@
         </a>
 
       </div>
+    </section>
+
+    <section class="section--page">
+      <h2>tech stack</h2>
+      <dl id="stack--list">
+        <div>
+          <dt>architecture</dt>
+          <dd>Clean Architecture, Domain-Driven Design, Microservices, Event-Driven Architecture</dd>
+        </div>
+        <div>
+          <dt>languages &amp; frameworks</dt>
+          <dd>Node.js, JavaScript, TypeScript, React, Python, Java, Delphi, C#</dd>
+        </div>
+        <div>
+          <dt>databases</dt>
+          <dd>Postgres, MySQL, MongoDB, Oracle, DynamoDB</dd>
+        </div>
+        <div>
+          <dt>messaging</dt>
+          <dd>Kafka, RabbitMQ, SQS</dd>
+        </div>
+        <div>
+          <dt>infra &amp; devops</dt>
+          <dd>Docker, AWS, Kubernetes</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="section--page">
+      <h2>skills &amp; qualifications</h2>
+      <ul id="qualifications--list">
+        <li>B.S. in Computer Science, Federal University of Alagoas (UFAL)</li>
+        <li>7 years of professional experience in software development</li>
+        <li>Tech Lead | Software Engineer</li>
+        <li>Legacy system integration and modernization</li>
+      </ul>
     </section>
 
     <footer>

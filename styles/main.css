@@ -216,6 +216,7 @@ footer,
 
 #email {
   margin: 0;
+  font-size: 0.875rem;
 }
 
 #email a {
@@ -675,8 +676,20 @@ html.light-mode #btn--theme-toggle .icon-moon {
     gap: 1.5rem;
   }
 
+  /* 2x2 grid, 44px touch targets */
   #socials--list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #socials--list a {
     justify-content: center;
+    min-height: 44px;
+  }
+
+  #email a {
+    display: inline-block;
+    padding: 0.3rem 0.5rem;
   }
 
   #stack--list > div {
