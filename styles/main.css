@@ -326,31 +326,28 @@ footer,
   gap: 1rem;
 }
 
-/* open/close button: cyan when open or hovered */
+/* chevron: two borders of a small rotated box; points up when open */
 .xp-role::after {
-  content: '+';
+  content: '';
   flex-shrink: 0;
+  align-self: center;
   box-sizing: border-box; /* `*` skips pseudo-elements */
-  width: 24px;
-  height: 24px;
-  border: var(--border);
-  border-radius: 6px;
-  font-family: var(--fontMono);
-  font-size: 1rem;
-  font-weight: 400;
-  line-height: 19px;
-  text-align: center;
-  transition: background 0.15s ease, color 0.15s ease;
+  width: 11px;
+  height: 11px;
+  margin-right: 3px; /* the rotated corner sticks out of the box */
+  border: solid var(--secondaryTextColor);
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+  transition: rotate 0.25s ease, border-color 0.15s ease;
 }
 
 .xp[open] .xp-role::after {
-  content: '−';
+  rotate: 225deg;
 }
 
 .xp[open] .xp-role::after,
 .xp summary:hover .xp-role::after {
-  background: var(--mainLinkColor);
-  color: var(--mainTextColor-light);
+  border-color: var(--mainTextColor);
 }
 
 .xp-company {
@@ -360,6 +357,18 @@ footer,
   color: var(--accentWarmColor);
   display: block;
   margin-top: 0.2rem;
+}
+
+/* what was done, readable without opening; keep it to one line on desktop */
+.xp-summary {
+  display: block;
+  max-width: 44rem;
+  margin-top: 0.3rem;
+  font-family: var(--fontBody);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--secondaryTextColor);
 }
 
 /* aligned with the content column, text capped at 40rem */
