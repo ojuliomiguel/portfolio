@@ -34,7 +34,7 @@
   --radius: 12px;
   --border: 2px solid var(--lineColor);
   --shadow: 4px 4px 0 var(--lineColor);
-  --hairline: 1px solid color-mix(in srgb, var(--mainTextColor) 25%, transparent);
+  --hairline: 1px solid color-mix(in srgb, var(--mainTextColor) 14%, transparent);
 
   /* rows: [mono label | content] */
   --labelWidth: 11rem;
@@ -182,15 +182,20 @@ footer,
   padding: 4rem 1.25rem 0;
 }
 
-/* every section opens with its title on a full-width rule; rows inside use the hairline */
+/* whitespace separates the sections; rows inside use the hairline */
 .section--page {
-  margin-top: 4.5rem;
+  margin-top: 4rem;
 }
 
 .section--page h2 {
-  margin-bottom: 1.25rem;
-  padding-bottom: 0.75rem;
-  border-bottom: var(--border);
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+}
+
+/* short sand tick under every heading */
+.section--page h2,
+.page--project h3 {
+  background: linear-gradient(var(--accentWarmColor) 0 0) left bottom / 3rem 3px no-repeat;
 }
 
 /* ---------- Hero ---------- */
@@ -467,9 +472,9 @@ footer,
 /* ---------- Footer ---------- */
 
 footer {
-  margin-top: 5rem;
+  margin-top: 4rem;
   padding: 1rem 0 4rem;
-  border-top: var(--border);
+  border-top: var(--hairline);
   color: var(--secondaryTextColor);
   display: flex;
   justify-content: space-between;
@@ -658,9 +663,8 @@ html.light-mode #btn--theme-toggle .icon-moon {
 .page--project h3 {
   font-size: 1.35rem;
   line-height: 1.2;
-  margin: 2.5rem 0 1rem;
-  padding-bottom: 0.5rem;
-  border-bottom: var(--border);
+  margin: 2.5rem 0 1.4rem;
+  padding-bottom: 0.8rem;
 }
 
 /* ---------- Responsive ---------- */
@@ -680,6 +684,14 @@ html.light-mode #btn--theme-toggle .icon-moon {
 }
 
 @media (max-width: 600px) {
+  .section--page {
+    margin-top: 3.25rem;
+  }
+
+  .section--page h2 {
+    margin-bottom: 1.6rem;
+  }
+
   #wrapper--hero {
     flex-direction: column;
     align-items: center;
