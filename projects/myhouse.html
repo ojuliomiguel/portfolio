@@ -40,7 +40,86 @@
       <em>"What goes inside the hexagon? I don't care."</em> - Cockburn
     </p>
 
-    <img id="project--img" src="https://raw.githubusercontent.com/ojuliomiguel/my-house/refs/heads/main/ports_and_adapters_flow.jpeg" alt="Diagrama de fluxo da arquitetura Ports and Adapters">
+    <div class="diagram" role="img" aria-label="Diagrama de fluxo da arquitetura Ports and Adapters">
+      <svg class="wide" viewBox="0 0 670 480">
+        <marker id="arrow-wide" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="head" d="M0 0L10 5L0 10z"/></marker>
+        <circle class="outside" cx="338" cy="240" r="232"/>
+        <circle class="inside" cx="328" cy="240" r="147"/>
+        <text class="label" x="338" y="48">Outside</text>
+        <text class="label" x="328" y="134">Inside</text>
+        <path class="icon" d="M14 153a14 15 0 0 1 28 0z"/><circle class="icon" cx="28" cy="128" r="8"/>
+        <rect class="icon" x="61" y="107" width="18" height="18" rx="4"/>
+        <path class="flow" marker-end="url(#arrow-wide)" d="M48 140L98 140"/>
+        <path class="flow" marker-end="url(#arrow-wide)" d="M156 173L172 202"/>
+        <path class="icon" d="M47 333h-38a5 11 0 0 0 0 22h38"/><path class="icon" d="M22 333a5 11 0 0 0 0 22M35 333a5 11 0 0 0 0 22"/><ellipse class="icon" cx="47" cy="344" rx="5" ry="11"/>
+        <path class="icon" d="M59 314h22v16h-22zl11 9l11 -9"/>
+        <path class="flow" marker-end="url(#arrow-wide)" d="M54 344L90 344"/>
+        <path class="flow" marker-end="url(#arrow-wide)" d="M156 307L172 278"/>
+        <path class="flow" marker-end="url(#arrow-wide)" d="M288 204L388 170"/>
+        <path class="flow" marker-end="url(#arrow-wide)" d="M288 276L388 310"/>
+        <rect x="101" y="106" width="86" height="66" rx="12"/>
+        <text x="144" y="146">HTTP</text>
+        <rect x="93" y="309" width="102" height="68" rx="12"/>
+        <text><tspan x="144" y="338">Topic</tspan><tspan x="144" y="362">Listener</tspan></text>
+        <rect x="218" y="206" width="128" height="68" rx="12"/>
+        <text x="282" y="247">Application</text>
+        <rect class="port" x="132" y="206" width="86" height="68" rx="12"/>
+        <text><tspan x="175" y="235">Driver</tspan><tspan x="175" y="259">Port</tspan></text>
+        <rect x="477" y="127" width="96" height="68" rx="12"/>
+        <text x="525" y="168">Storage</text>
+        <rect class="port" x="391" y="127" width="86" height="68" rx="12"/>
+        <text><tspan x="434" y="156">Driven</tspan><tspan x="434" y="180">Port</tspan></text>
+        <rect x="477" y="285" width="96" height="68" rx="12"/>
+        <text><tspan x="525" y="314">Topic</tspan><tspan x="525" y="338">Sender</tspan></text>
+        <rect class="port" x="391" y="285" width="86" height="68" rx="12"/>
+        <text><tspan x="434" y="314">Driven</tspan><tspan x="434" y="338">Port</tspan></text>
+        <path class="flow" marker-end="url(#arrow-wide)" d="M575 161L612 161"/>
+        <rect class="icon" x="585" y="129" width="18" height="18" rx="4"/>
+        <path class="icon" d="M616 147v28a22 7 0 0 0 44 0v-28"/><path class="icon" d="M616 161a22 7 0 0 0 44 0"/><ellipse class="icon" cx="638" cy="147" rx="22" ry="7"/>
+        <path class="flow" marker-end="url(#arrow-wide)" d="M575 319L608 319"/>
+        <path class="icon" d="M582 288h22v16h-22zl11 9l11 -9"/>
+        <path class="icon" d="M656 308h-38a5 11 0 0 0 0 22h38"/><path class="icon" d="M631 308a5 11 0 0 0 0 22M644 308a5 11 0 0 0 0 22"/><ellipse class="icon" cx="656" cy="319" rx="5" ry="11"/>
+      </svg>
+      <svg class="tall" viewBox="0 0 350 502">
+        <marker id="arrow-tall" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="head" d="M0 0L10 5L0 10z"/></marker>
+        <circle class="outside" cx="175" cy="262" r="171"/>
+        <circle class="inside" cx="175" cy="262" r="104"/>
+        <text class="label" x="175" y="125">Outside</text>
+        <text class="label" x="175" y="292">Inside</text>
+        <path class="icon" d="M73 40a14 15 0 0 1 28 0z"/><circle class="icon" cx="87" cy="15" r="8"/>
+        <rect class="icon" x="56" y="53" width="18" height="18" rx="4"/>
+        <path class="flow" marker-end="url(#arrow-tall)" d="M87 44L87 80"/>
+        <path class="icon" d="M282 17h-38a5 11 0 0 0 0 22h38"/><path class="icon" d="M257 17a5 11 0 0 0 0 22M270 17a5 11 0 0 0 0 22"/><ellipse class="icon" cx="282" cy="28" rx="5" ry="11"/>
+        <path class="icon" d="M276 54h22v16h-22zl11 9l11 -9"/>
+        <path class="flow" marker-end="url(#arrow-tall)" d="M263 42L263 80"/>
+        <path class="flow" marker-end="url(#arrow-tall)" d="M103 133L127 159"/>
+        <path class="flow" marker-end="url(#arrow-tall)" d="M247 133L223 159"/>
+        <path class="flow" marker-end="url(#arrow-tall)" d="M155 242L118 312"/>
+        <path class="flow" marker-end="url(#arrow-tall)" d="M195 242L232 312"/>
+        <rect x="46" y="83" width="82" height="48" rx="12"/>
+        <text x="87" y="111.9">HTTP</text>
+        <rect x="222" y="83" width="82" height="48" rx="12"/>
+        <text><tspan x="263" y="103.5">Topic</tspan><tspan x="263" y="120.3">Listener</tspan></text>
+        <rect x="129" y="192" width="92" height="48" rx="12"/>
+        <text x="175" y="220.9">Application</text>
+        <rect class="port" x="129" y="144" width="92" height="48" rx="12"/>
+        <text><tspan x="175" y="164.5">Driver</tspan><tspan x="175" y="181.3">Port</tspan></text>
+        <rect x="68" y="363" width="82" height="48" rx="12"/>
+        <text x="109" y="391.9">Storage</text>
+        <rect class="port" x="68" y="315" width="82" height="48" rx="12"/>
+        <text><tspan x="109" y="335.5">Driven</tspan><tspan x="109" y="352.3">Port</tspan></text>
+        <rect x="200" y="363" width="82" height="48" rx="12"/>
+        <text><tspan x="241" y="383.5">Topic</tspan><tspan x="241" y="400.3">Sender</tspan></text>
+        <rect class="port" x="200" y="315" width="82" height="48" rx="12"/>
+        <text><tspan x="241" y="335.5">Driven</tspan><tspan x="241" y="352.3">Port</tspan></text>
+        <path class="flow" marker-end="url(#arrow-tall)" d="M109 413L109 451"/>
+        <rect class="icon" x="77" y="426" width="18" height="18" rx="4"/>
+        <path class="icon" d="M87 462v28a22 7 0 0 0 44 0v-28"/><path class="icon" d="M87 476a22 7 0 0 0 44 0"/><ellipse class="icon" cx="109" cy="462" rx="22" ry="7"/>
+        <path class="flow" marker-end="url(#arrow-tall)" d="M241 413L241 457"/>
+        <path class="icon" d="M255 427h22v16h-22zl11 9l11 -9"/>
+        <path class="icon" d="M260 461h-38a5 11 0 0 0 0 22h38"/><path class="icon" d="M235 461a5 11 0 0 0 0 22M248 461a5 11 0 0 0 0 22"/><ellipse class="icon" cx="260" cy="472" rx="5" ry="11"/>
+      </svg>
+    </div>
 
     <p>
       <strong>My House</strong> é uma Scoring API para priorização de famílias em um programa de habitação social: a API

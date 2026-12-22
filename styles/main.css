@@ -732,6 +732,73 @@ html.light-mode #btn--theme-toggle .icon-moon {
   box-shadow: var(--shadow);
 }
 
+/* inline SVG cover, so it follows the theme and fonts: .wide by default, .tall (same flow, top to bottom) on phones */
+.diagram {
+  padding: 1.25rem;
+  margin: 0 0 2rem;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--surfaceColor);
+}
+
+.diagram svg {
+  display: block;
+  width: 100%;
+  max-width: 670px;
+  margin: 0 auto;
+  font: 600 20px var(--fontBody);
+  text-anchor: middle;
+  fill: var(--mainTextColor);
+}
+
+.diagram svg.tall {
+  display: none;
+  font-size: 14px;
+}
+
+.diagram .label {
+  font: 16px var(--fontMono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  fill: var(--secondaryTextColor);
+}
+
+.diagram .tall .label {
+  font-size: 12px;
+}
+
+.diagram circle,
+.diagram rect,
+.diagram path,
+.diagram ellipse {
+  fill: var(--surfaceColor);
+  stroke: var(--lineColor);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.diagram .outside {
+  fill: var(--mainBgColor);
+}
+
+.diagram .inside {
+  fill: color-mix(in srgb, var(--mainLinkColor) 12%, var(--mainBgColor));
+}
+
+.diagram .port {
+  fill: color-mix(in srgb, var(--mainLinkColor) 32%, var(--surfaceColor));
+}
+
+.diagram .icon,
+.diagram .flow {
+  stroke: var(--secondaryTextColor);
+}
+
+.diagram .head {
+  fill: var(--secondaryTextColor);
+  stroke: none;
+}
+
 .page--project h3 {
   font-size: 1.35rem;
   line-height: 1.2;
@@ -896,6 +963,20 @@ html.light-mode #btn--theme-toggle .icon-moon {
   /* the cover is not cropped here, so it already shows everything */
   .cover--inset {
     display: none;
+  }
+
+  .diagram {
+    padding: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .diagram svg.wide {
+    display: none;
+  }
+
+  .diagram svg.tall {
+    display: block;
   }
 }
 
