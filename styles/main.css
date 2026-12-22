@@ -773,15 +773,69 @@ html.light-mode #btn--theme-toggle .icon-moon {
     font-size: 1.35rem;
   }
 
+  /* compact cards: the list takes about one phone screen */
   #projects--grid {
     grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .card--project {
+    column-gap: 0.75rem;
+    padding: 0.7rem 0.8rem;
+  }
+
+  .card--project h3 {
+    font-size: 1rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .card--project p {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    margin-bottom: 0.4rem;
+  }
+
+  .card--cover {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 0.4rem;
+  }
+
+  /* tags as one plain line: Java · Spring Boot */
+  .project-tags {
+    gap: 0 0.4rem;
+    color: var(--secondaryTextColor);
+  }
+
+  .project-tags .tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.02em;
+    padding: 0;
+    border: 0;
+  }
+
+  .project-tags .tag:not(:last-child)::after {
+    content: ' ·';
+  }
+
+  .card--featured {
+    padding: 0 0 0.7rem;
+  }
+
+  .card--featured > :not(.card--cover) {
+    margin-inline: 0.8rem;
   }
 
   .card--featured .card--cover {
     flex: none;
     height: auto;
     min-height: 0;
-    aspect-ratio: 1.25;
+    aspect-ratio: 2.4;
+    margin-bottom: 0.6rem;
+  }
+
+  .card--featured .card--cover img {
+    object-position: 50% 30%; /* keeps the name on screen in the crop */
   }
 
   /* 2x2 grid, 44px touch targets */
