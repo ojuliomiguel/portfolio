@@ -7,8 +7,8 @@
   --secondaryTextColor-light: #495a6b;
   --mainLinkColor-light: #0b93ab;
   --accentWarmColor-light: #7d6039;
-  --mainBgColor-light: #ecf4fb;
-  --surfaceColor-light: #fbfdfe;
+  --mainBgColor-light: #f6f6f5;
+  --surfaceColor-light: #ffffff;
   --lineColor-light: var(--mainTextColor-light);
 
   --mainTextColor-dark: #dee6ec;
@@ -182,11 +182,15 @@ footer,
   padding: 4rem 1.25rem 0;
 }
 
-/* every section opens with the same full-width rule; rows inside use the hairline */
+/* every section opens with its title on a full-width rule; rows inside use the hairline */
 .section--page {
-  margin-top: 4rem;
-  padding-top: 1.5rem;
-  border-top: var(--border);
+  margin-top: 4.5rem;
+}
+
+.section--page h2 {
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: var(--border);
 }
 
 /* ---------- Hero ---------- */
