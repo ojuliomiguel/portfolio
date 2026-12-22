@@ -222,7 +222,9 @@ footer,
   margin: 0;
 }
 
-#role {
+/* the line under the name: role in the hero, what it is on project pages */
+#role,
+.subtitle {
   font-family: var(--fontDisplay);
   font-weight: 500;
   font-size: 1.5rem;
@@ -673,9 +675,14 @@ html.light-mode #btn--theme-toggle .icon-moon {
 }
 
 .page--project h1 {
-  font-size: 2.5rem;
-  line-height: 1.08;
+  font-size: 3rem;
+  line-height: 1.05;
   letter-spacing: -0.03em;
+  text-wrap: balance;
+  margin: 0 0 0.75rem;
+}
+
+.subtitle {
   text-wrap: balance;
   margin: 0 0 1.5rem;
 }
@@ -761,7 +768,8 @@ html.light-mode #btn--theme-toggle .icon-moon {
     gap: 1.5rem;
   }
 
-  #role {
+  #role,
+  .subtitle {
     font-size: 1.35rem;
   }
 
@@ -811,7 +819,7 @@ html.light-mode #btn--theme-toggle .icon-moon {
   }
 
   .page--project h1 {
-    font-size: 2rem;
+    font-size: 2.5rem;
   }
 
   /* the cover is not cropped here, so it already shows everything */
