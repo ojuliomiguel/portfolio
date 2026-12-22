@@ -128,7 +128,6 @@ code {
 }
 
 /* mono labels in caps */
-#role,
 .eyebrow,
 .xp-period,
 .rows dt,
@@ -224,13 +223,12 @@ footer,
 }
 
 #role {
-  color: var(--accentWarmColor);
-  margin: 0.5rem 0;
-}
-
-#bio {
-  color: var(--secondaryTextColor);
-  margin: 0 0 0.25rem;
+  font-family: var(--fontDisplay);
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  margin: 0.6rem 0 0.35rem;
 }
 
 #email {
@@ -697,6 +695,10 @@ html.light-mode #btn--theme-toggle .icon-moon {
     align-items: center;
     text-align: center;
     gap: 1.5rem;
+  }
+
+  #role {
+    font-size: 1.35rem;
   }
 
   /* 2x2 grid, 44px touch targets */
