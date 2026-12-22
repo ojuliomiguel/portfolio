@@ -12,12 +12,12 @@
   --lineColor-light: var(--mainTextColor-light);
 
   --mainTextColor-dark: #dee6ec;
-  --secondaryTextColor-dark: #a4b5c4;
+  --secondaryTextColor-dark: #cad0d7;
   --mainLinkColor-dark: #2fc6dd;
   --accentWarmColor-dark: #c9a978;
-  --mainBgColor-dark: #111e2d;
-  --surfaceColor-dark: #19293b;
-  --lineColor-dark: #5f6a76; /* muted: near-white outlines outshine the text */
+  --mainBgColor-dark: #171c22;
+  --surfaceColor-dark: #232a32;
+  --lineColor-dark: #666f79; /* muted: near-white outlines outshine the text */
 
   --mainTextColor: var(--mainTextColor-dark);
   --secondaryTextColor: var(--secondaryTextColor-dark);
@@ -135,9 +135,9 @@ code {
 footer,
 .project-tags .tag {
   font-family: var(--fontMono);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   text-transform: uppercase;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.1em;
 }
 
 /* pills: 2px ink border, invert on hover */
@@ -462,8 +462,8 @@ footer,
 }
 
 .project-tags .tag {
-  font-size: 0.62rem;
-  letter-spacing: 0.1em;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
   padding: 0.05rem 0.55rem;
   border: var(--border);
   border-radius: 999px;
