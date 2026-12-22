@@ -116,6 +116,12 @@ li::marker {
   color: var(--mainLinkColor);
 }
 
+/* air between items in the text lists */
+.xp-body li + li,
+.page--project > ul:not(.project-links) > li + li {
+  margin-top: 0.6rem;
+}
+
 code {
   font: 0.85em var(--fontMono);
   padding: 0.05em 0.35em;
@@ -386,6 +392,7 @@ footer,
 
 /* aligned with the content column, text capped at 40rem */
 .xp-body {
+  font-size: 1rem; /* same as .xp-summary */
   color: var(--secondaryTextColor);
   max-width: calc(var(--labelWidth) + var(--labelGap) + 40rem);
   padding: 0 0 0.8rem calc(var(--labelWidth) + var(--labelGap));
@@ -838,7 +845,6 @@ html.light-mode #btn--theme-toggle .icon-moon {
     object-position: 50% 30%; /* keeps the name on screen in the crop */
   }
 
-  /* 2x2 grid, 44px touch targets */
   #socials--list {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -846,6 +852,12 @@ html.light-mode #btn--theme-toggle .icon-moon {
 
   #socials--list a {
     justify-content: center;
+  }
+
+  /* 44px touch targets */
+  #socials--list a,
+  .back-link,
+  .project-links a {
     min-height: 44px;
   }
 
@@ -870,6 +882,11 @@ html.light-mode #btn--theme-toggle .icon-moon {
 
   .xp-body {
     padding-left: 0;
+  }
+
+  #container--main.page--project {
+    font-size: 1.0625rem;
+    line-height: 1.6;
   }
 
   .page--project h1 {
