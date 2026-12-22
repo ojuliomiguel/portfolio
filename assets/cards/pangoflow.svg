@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="104" height="104" viewBox="-12 -5 104 104">
+<rect x="-12" y="-5" width="104" height="104" fill="#121a21"/>
+<defs>
+<g id="w1"><rect x="0" y="0" width="10" height="10" rx="2.5" fill="#1b2730"/><rect x="0" y="14" width="10" height="10" rx="2.5" fill="#164e63"/><rect x="0" y="28" width="10" height="10" rx="2.5" fill="#0e7490"/><rect x="0" y="42" width="10" height="10" rx="2.5" fill="#22d3ee"/><rect x="0" y="56" width="10" height="10" rx="2.5" fill="#a5f3fc"/><rect x="0" y="70" width="10" height="10" rx="2.5" fill="#1b2730"/><rect x="0" y="84" width="10" height="10" rx="2.5" fill="#0e7490"/></g>
+<g id="w2"><rect x="0" y="0" width="10" height="10" rx="2.5" fill="#164e63"/><rect x="0" y="14" width="10" height="10" rx="2.5" fill="#0e7490"/><rect x="0" y="28" width="10" height="10" rx="2.5" fill="#22d3ee"/><rect x="0" y="42" width="10" height="10" rx="2.5" fill="#22d3ee"/><rect x="0" y="56" width="10" height="10" rx="2.5" fill="#1b2730"/><rect x="0" y="70" width="10" height="10" rx="2.5" fill="#164e63"/><rect x="0" y="84" width="10" height="10" rx="2.5" fill="#a5f3fc"/></g>
+<g id="w3"><rect x="0" y="0" width="10" height="10" rx="2.5" fill="#0e7490"/><rect x="0" y="14" width="10" height="10" rx="2.5" fill="#22d3ee"/><rect x="0" y="28" width="10" height="10" rx="2.5" fill="#1b2730"/><rect x="0" y="42" width="10" height="10" rx="2.5" fill="#0e7490"/><rect x="0" y="56" width="10" height="10" rx="2.5" fill="#22d3ee"/><rect x="0" y="70" width="10" height="10" rx="2.5" fill="#a5f3fc"/><rect x="0" y="84" width="10" height="10" rx="2.5" fill="#164e63"/></g>
+</defs>
+<use href="#w1" x="0"/><use href="#w2" x="14"/><use href="#w3" x="28"/><use href="#w1" x="42"/><use href="#w2" x="56"/><use href="#w3" x="70"/>
+</svg>
